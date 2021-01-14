@@ -48,3 +48,17 @@
 ---
 
 6. 롬복으로 리팩토링하기
+    - 모든 응답 Dto를 추가할 dto 패키지를 만듭니다.
+    - 롬복이 정상적으로 작동하는지 확인하기 위해 `HelloResponseDto`를 만들어서 확인해봅시다.
+    - 확인하는 방법은 역시 테스트 클래스를 만들어서 테스트 코드를 작성하는 것 입니다.
+    - 테스트 코드 주의할 점
+        + JUnit의 기존 `assertThat`이 아닌 assertj의 `assertThat`을 사용합니다.
+
+---
+
+7. assertj를 사용하는 이유
+    - CoreMatchers와 달리 추가적으로 라이브러리가 필요하지 않습니다.
+        + JUnit의 `assertThat`을 쓰게 되면 `is()`와 같이 CoreMatchers 라이브러리가 필요합니다.
+    - 자동완성이 좀 더 확실하게 지원됩니다.
+        + IDE에서는 CoreMatchers와 같은 Matcher 라이브러리의 자동완성 지원이 약합니다.
+        
