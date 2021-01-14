@@ -61,4 +61,32 @@
         + JUnit의 `assertThat`을 쓰게 되면 `is()`와 같이 CoreMatchers 라이브러리가 필요합니다.
     - 자동완성이 좀 더 확실하게 지원됩니다.
         + IDE에서는 CoreMatchers와 같은 Matcher 라이브러리의 자동완성 지원이 약합니다.
+
+---
+
+8. Gradle 버전에 따른 오류
+    - 현재 최초로 프로젝트를 만들면 기본적으로 gradle 버전 6대가 설치되어 있습니다.
+    - 발생 오류( p.74 )
+        > 오류설명: HelloResponseDto.java 와 관련하여 HelloResponseDtoTest.java를 실행하는 도중, 아래와 같은 오류가 발생합니다.  
+private final String name; private final int amount;  
+error: variable name not initialized in the default constructor private final String name;  
+    <img width="800" src="https://user-images.githubusercontent.com/20315222/96577194-3d122000-130e-11eb-80c1-f08314594f5b.png"><br>
+
+---
+
+9. Gradle 버전에 따른 오류 해결방법
+    1. Gradle 버전 다운그레이드
+        - 실제 책에서 사용한 버전인 4.10.2 버전으로 다운그레이드를 한다.
+        - `gradlew wrapper --gradle-version 4.10.2` 명령어를 사용하면 다운그레이드할 수 있다.
+    2. build.gradle 수정
+        - gradle 5 이상부터 어노테이션을 구별해서 추가해야 합니다.
+        ```
+        dependencies {
+	        compileOnly 'org.projectlombok:lombok:1.18.16'
+	        annotationProcessor 'org.projectlombok:lombok:1.18.16'
+	
+  	        testCompileOnly 'org.projectlombok:lombok:1.18.16'
+	        testAnnotationProcessor 'org.projectlombok:lombok:1.18.16'
+        }
+        ```
         
