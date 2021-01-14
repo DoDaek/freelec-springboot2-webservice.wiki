@@ -33,3 +33,18 @@
     - 일반적으로 테스트 클래스는 대상 클래스 이름에 `Test`를 붙입니다.
     - 수동으로 검증하지 않기 위해서 필요합니다.
         + 브라우저로 한 번씩 검증은 하되, 테스트 코드를 작성하고 테스트 후 브라우저로 검증합시다!
+
+---
+
+5. 롬복
+    - 자바 개발자들의 필수 라이브러리 롬복( Lombok )입니다.
+    - 자바 개발할 때 자주 사용하는 코드 `Getter`, `Setter`, 기본생성자, `toString` 등을 어노테이션으로 자동 생성해 줍니다.
+    - 프로젝트에 롬복을 추가합니다.
+        + `build.gradle`에 `compile('org.projectlombok:lombok')`을 추가합니다.
+        + Intellij에서 사용할 때 추가적인 설정이 필요로 합니다.
+            - `lombok` plugin 설치
+            - Preferences > Build, Execution, Deployment > Compiler > Annotation Processor에 있는 `Enable annotation processing` 체크
+
+---
+
+6. 롬복으로 리팩토링하기
