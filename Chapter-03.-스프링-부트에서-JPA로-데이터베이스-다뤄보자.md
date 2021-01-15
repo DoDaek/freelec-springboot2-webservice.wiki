@@ -44,4 +44,35 @@
         + `FK`를 맺을 때 다른 테이블에서 복합키 전부를 갖고 있거나, 중간 테이블을 하나 더 둬야 하는 상황이 발생합니다.
         + 인덱스에 좋은 영향을 끼치지 못합니다.
         + 유니크한 조건이 변경될 경우 `PK` 전체를 수정해야 하는 일이 발생합니다.
-    - 주민등록번호, 복합키 등은 유니크 키로 별도로 추가하시는 것을 추천드립니다.  
+    - 주민등록번호, 복합키 등은 유니크 키로 별도로 추가하시는 것을 추천드립니다.
+
+---
+
+6. Posts 클래스의 특이점
+    - `Setter` 메소드가 없습니다.
+    - 자바빈 규약을 생각하면서 `getter`/`setter`를 무작정 생성하는 경우가 있습니다.
+    - 이렇게 되면 해당 클래스의 인스턴스 값들이 언제 어디서 변해야 하는지 코드상으로 명확하게 구분할 수가 없어, 차후 기능 변경 시 정말 복잡해집니다.
+    ```
+    // 잘못된 사용 예
+    public class Order {
+        public void setStatus(boolean status) {
+            this.status = status;
+        }
+    }
+    
+    public void 주문서비스의_취소이벤트() {
+        order.setStatus(false);
+    }
+    ```
+    ```
+    // 올바른 사용 예
+    public class Order {
+        public void cancelOrder() {
+            this.status = false;
+        }
+    }
+    
+    public void 주문서비스의_취소이벤트() {
+        order.cancelOrder();
+    }
+    ```
