@@ -263,3 +263,9 @@
     - View Layer와 DB Layer의 역할 분리를 철저하게 하는 게 좋습니다.
     - 실제로 Controller에서 결과값으로 여러 테이블을 조인해서 줘야 할 경우가 빈번하므로 Entity 클래스만으로 표현하기가 어려운 경우가 많습니다.
     - 꼭 Entity 클래스와 Controller에서 쓸 Dto는 분리해서 사용해야 합니다.
+
+---
+
+14. Api Controller 테스트
+    - Api Controller를 테스트하는데 HelloController와 달리 `@WebMvcTest`를 사용하지 않았습니다.
+    - `@WebMvcTest`의 경우 JPA 기능이 작동하지 않기 때문인데, Controller와 ControllerAdvice 등 외부 연동과 관련된 부분만 활성화되니 지금 같이 JPA 기능까지 한번에 테스트할 때는 `@SpringBootTest`와 `TestRestTemplate`을 사용하면 됩니다.
