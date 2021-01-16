@@ -269,3 +269,25 @@
 14. Api Controller 테스트
     - Api Controller를 테스트하는데 HelloController와 달리 `@WebMvcTest`를 사용하지 않았습니다.
     - `@WebMvcTest`의 경우 JPA 기능이 작동하지 않기 때문인데, Controller와 ControllerAdvice 등 외부 연동과 관련된 부분만 활성화되니 지금 같이 JPA 기능까지 한번에 테스트할 때는 `@SpringBootTest`와 `TestRestTemplate`을 사용하면 됩니다.
+
+---
+
+15. Posts 조회 기능
+    - 조회 기능은 실제로 톰캣을 실행해서 확인해 보겠습니다.
+    - 로컬 환경에선 데이터베이슬 H2를 사용합니다.
+    - 메모리에서 실행하기 때문에 직접 접근하려면 웹 콘솔을 사용해야만 합니다.
+    - 웹 콘솔 옵션을 활성화합니다.
+    - application.properties에 다음과 같이 옵션을 추가합니다.
+        ```
+        spring.h2.console.enabled=true
+        ```
+    - 추가한 뒤 Application 클래스의 main 메소드를 실행하니다. -> 정상적으로 실행됐다면 톰캣이 8080 포트로 실행됐습니다.
+    - 웹 브라우저에 `http://localhost:8080/h2-console` 로 접속하면 다음과 같이 웹 콘솔이 등장합니다.
+        ![h2_database_web_console](https://postfiles.pstatic.net/MjAyMTAxMTZfODkg/MDAxNjEwODA5MTQyMjcw.EEEN-cT8sNVFKoJLYGXKjKxdSKxUWnNnVYGrv685SWMg.NYaAu65SoSaIMZ2XbnfjKtjtBEbKnSdveGxm1bAaergg.PNG.dbxor8960/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2021-01-16_%EC%98%A4%ED%9B%84_11.26.40.png?type=w773)
+    - 이때 JDBC URL이 화면과 같이 `jdbc:h2:mem:testdb`로 되어 있지 않다면 똑같이 작성해주셔야 합니다.
+        ![h2_database_web_console](https://postfiles.pstatic.net/MjAyMTAxMTZfNDUg/MDAxNjEwODA5MTQyMjY1.QMFAvIy2r5g-fR8GVK-2aBcm3sV2WjEd1W-XoZasMLgg.7FcQ08R-7oiuVLwNZ6QVxMAsUGJ1ox9LnHoy_J26YDcg.PNG.dbxor8960/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2021-01-16_%EC%98%A4%ED%9B%84_11.26.51.png?type=w773)
+    - connect 버튼을 누르면 H2를 관리할 수 있는 관리 페이지로 이동합니다.
+    - posts 테이블에 데이터를 등록합니다.
+        + `insert into posts (title, content, author) values ('title', 'content', 'author');`
+    - 브라우저에 `http://localhost:8080/api/v1/posts/1`을 입력해 API 조회 기능을 테스트해 봅니다.
+        ![조회 api 결과](https://postfiles.pstatic.net/MjAyMTAxMTZfMTM2/MDAxNjEwODA5MTQyMjcw.fJyCjIZ3sqXR5SfyxmMhw06fiAocLP1xBhYApvGO5cYg.YmMTr77ir7f2vdgHCNthvjWNGOscYwpgKOMgGKwtfGkg.PNG.dbxor8960/%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_2021-01-16_%EC%98%A4%ED%9B%84_11.29.22.png?type=w773)
