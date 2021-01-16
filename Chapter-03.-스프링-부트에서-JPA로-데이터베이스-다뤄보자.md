@@ -160,3 +160,75 @@
         + @Entity를 사용해보신 분들은 @Entity가 사용된 영역 역시 도메인 모델이라고 이해해주시면 됩니다.
         + 다만, 무조건 데이터베이스의 테이블과 관계가 있어야만 하는 것은 아닙니다.
         + VO처럼 값 객체들도 이 영역에 해당하기 때문입니다.
+
+---
+
+11. 비지니스 로직 처리
+    - Web, Service, Repository, Dto, Domain, 이 5가지 레이어에서 비지니스 처리를 담당해야 할 곳은 어디일까요?
+        + 바로 Domain입니다.
+    - 기존 서비스로 처리하던 방식을 트랜잭션 스크립트라고 합니다.
+    - 주문 취소 로직을 작성한다면 다음과 같습니다.
+        + 슈도 코드
+        ```
+        @Transactional
+        public Order cancelOrder(int orderId) {
+            1) 데이터베이스로부터 주문정보( Orders ), 결제정보( Billing ), 배송정보( Delivery ) 조회
+            2) 배송 취소를 해야 하는지 확인
+            3) if (배송 중이라면) {
+                   배송 취소로 변경
+               }
+            4) 각 테이블에 취소 상태 Update
+        }
+        ```
+        + 실제 코드
+        ```
+        @Transactional
+        public Order cancelOrder(int orderId) {
+            
+            // 1)
+            OrdersDto order = ordersDao.selectOrders(orderId);
+            BillingDto billing = billingDao.selectBilling(orderId);
+            DeliveryDto delivery = deliveryDao.selectDelivery(orderId);
+            
+            // 2)
+            String deliveryStatus = delivery.getStatus();
+            
+            // 3)
+            if ("IN_PROGRESS".equals(deliveryStatus)) {
+                delivery.setStatus("CANCEL");
+                deliveryDao.update(delivery);
+            }
+            
+            // 4)
+            order.setStatus("CANCEL");
+            ordersDao.update(order);
+            
+            billing.setStatus("CANCEL");
+            billingDao.update(billing);
+            
+            return order;
+        }        
+        ```
+        + 모든 로직이 서비스 클래스 내붓에서 처리됩니다.
+        + 그러다 보니 서비스 계층이 무의미하며, 객체란 단순히 데이터 덩어리 역할만 하게 됩니다.
+        + 반면 도메인 모델에서 처리할 경우 다음과 같은 코드가 될 수 있습니다.
+        ```
+        @Transactional
+        public Order cancelOrder(int orderId) {
+            
+            // 1)
+            OrdersDto order = ordersRepository.findById(orderId);
+            BillingDto billing = billingRepository.findByOrderId(orderId);
+            DeliveryDto delivery = deliveryRepository.findByOrderId(orderId);
+            
+            // 2 - 3)
+            delivery.cancel();
+            
+            // 4)
+            order.cancel();
+            billing.cancel();
+            
+            return order;
+        }      
+        ```
+        + `order`, `billing`, `delivery`가 각자 본인의 취소 이벤트 처리를 하며, 서비스 메소드는 트랜잭션과 도메인 간의 순서만 보장해 줍니다. 
